@@ -1,16 +1,29 @@
 import { init,draw_sprite,createTexture  } from "./2d_engine/2d_engine.js";
 
-var ts = {}
-var x = 0
+var textures = {}
+var animationTime = 0
 
-init(async ()=>{
-    ts.f = await createTexture(glGlobal,"./fried-chicken-breast-cheese-tomato-french-fries-ketchup-green-salad-side-view-jpg.jpg");
-    ts.s = await createTexture(glGlobal,"./sample_640×426.jpeg");
-    ts.a = await createTexture(glGlobal,"./astronaut-256.png");
-},(dt)=>{
-    x += 0.001;
-    x = x%1;
-    draw_sprite(ts.f,0.5,x,x);
-    draw_sprite(ts.s,0.5,x,-0.5)
-    draw_sprite(ts.a,0.5,-0.5,x)
-});
+async function init_function(){
+    textures.fried_chicken = await createTexture(glGlobal,"./fried-chicken-breast-cheese-tomato-french-fries-ketchup-green-salad-side-view-jpg.jpg");
+    textures.sample = await createTexture(glGlobal,"./sample_640×426.jpeg");
+    textures.astronaut = await createTexture(glGlobal,"./astronaut-256.png");
+}
+
+function loop_function(dt){
+    animationTime += 0.001;
+    animationTime = animationTime%1;
+    draw_sprite(textures.fried_chicken,//texture
+        0.5,//size
+        animationTime,animationTime//position(x,y)
+    )
+    draw_sprite(textures.sample,//texture
+        0.5,//size
+        animationTime,-0.5//position(x,y)
+    )
+    draw_sprite(textures.astronaut,//texture
+        0.5,//size
+        -0.5,animationTime//position(x,y)
+    )
+}
+
+init(init_function,loop_function);
