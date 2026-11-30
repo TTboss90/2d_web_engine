@@ -76,7 +76,8 @@ export async function init(init_func,loop_func){
     requestAnimationFrame(frame);
 }
 
-export async function createTexture(gl,url) {
+export async function createTexture(url) {
+    let gl = glGlobal
     return new Promise((resolve, reject) => {
         const image = new Image();
         image.src = url;

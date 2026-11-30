@@ -4,9 +4,9 @@ var textures = {}
 var animationTime = 0
 
 async function init_function(){
-    textures.fried_chicken = await createTexture(glGlobal,"./fried-chicken-breast-cheese-tomato-french-fries-ketchup-green-salad-side-view-jpg.jpg");
-    textures.sample = await createTexture(glGlobal,"./sample_640×426.jpeg");
-    textures.astronaut = await createTexture(glGlobal,"./astronaut-256.png");
+    textures.fried_chicken = await createTexture("./fried-chicken-breast-cheese-tomato-french-fries-ketchup-green-salad-side-view-jpg.jpg");
+    textures.sample = await createTexture("./sample_640×426.jpeg");
+    textures.astronaut = await createTexture("./astronaut-256.png");
 }
 
 function loop_function(dt){
