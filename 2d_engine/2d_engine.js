@@ -30,7 +30,7 @@ export async function init(init_func,loop_func){
 
     gl.clearColor(0,0,0,1);
 
-    program = await createProgram(gl,"vert.glsl","frag.glsl");
+    program = await createProgram(gl,"./2d_engine/shaders/vert.glsl","./2d_engine/shaders/frag.glsl");
 
     let deltaTime = 0, lastFrame = 0;
 
